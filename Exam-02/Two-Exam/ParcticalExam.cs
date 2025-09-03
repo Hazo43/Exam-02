@@ -10,21 +10,20 @@ namespace Exam_02.Two_Exam
     public class ParcticalExam : Exam
     {
 
-        public void AddQuestion(Question question)
-        {
-            if (question is MSQQuestion)
-            {
-                Questions.Add(question);
-            }
-            else
-            {
-                throw new Exception(" Only ( MSQ ) Questions");
-            }
-        }
+     
+
+        public ParcticalExam(int time, int numberOfQuestions) : base(time, numberOfQuestions) { }
 
         public override void ShowExam()
         {
-            throw new NotImplementedException();
+            
+            foreach (var q in Questions)
+            {
+                q.ShowQuestion();
+                Console.WriteLine();
+ 
+            }
         }
+    
     }
 }

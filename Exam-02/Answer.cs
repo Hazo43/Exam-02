@@ -6,22 +6,30 @@ using System.Threading.Tasks;
 
 namespace Exam_02
 {
-    public class Answers
+    public class Answer : ICloneable
     {
      
 
         public int AnswerId { get; set; }
         public string AnswerText { get; set; }
+     
 
-
-        public Answers(int answerId, string answerText)
+        public Answer(int answerId, string answerText)
         {
             AnswerId = answerId;
             AnswerText = answerText;
+            
+        }
+
+        public object Clone()
+        {
+            return new Answer(this.AnswerId, this.AnswerText);
         }
 
         public override string ToString()
-                  => $" Answer Id : {AnswerId} , Answer Text {AnswerText} ";
+                  => $"{AnswerId}. {AnswerText} ";
+
+       
 
     }
 }

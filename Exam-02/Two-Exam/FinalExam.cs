@@ -9,23 +9,20 @@ namespace Exam_02.Two_Exam
 {
     public class FinalExam : Exam
     {
-
-        public void AddQuestion(Question question)
-        {
-            if (question is MSQQuestion| question is TrueOrFalseQuestion )
-            {
-                Questions.Add(question);
-            
-            }
-            else
-            {
-                throw new Exception(" Only ( True or False ) And  ( MSQ ) Questions ");
-            }
-        }
+        public FinalExam(int time, int numberofquestion) : base(time, numberofquestion) { }
+        
 
         public override void ShowExam()
         {
-            
+        
+         
+            foreach (var q in Questions)
+            {
+                q.ShowQuestion();
+                Console.WriteLine();
+ 
+            }
         }
+
     }
 }
